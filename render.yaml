@@ -2,8 +2,10 @@ services:
   - type: web
     name: geo-branch-performance
     env: python
+    rootDir: .  # ← This fixes the directory issue
     buildCommand: pip install -r requirements.txt
     startCommand: streamlit run app.py --server.port $PORT --server.headless true --server.address 0.0.0.0
     envVars:
       - key: GEMINI_API_KEY
-        sync: false  # Set this in Render dashboard
+        sync: false
+
