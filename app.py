@@ -3,14 +3,23 @@ import pandas as pd
 import plotly.express as px
 from sqlalchemy import create_engine
 import google.generativeai as genai
+import os
+from dotenv import load_dotenv
+
+# Load environment variables from .env file
+load_dotenv()
 
 # -----------------------------------------------------
-# 👇 1. CONFIGURE GEMINI API (Insert your key here)
+# 👇 1. CONFIGURE GEMINI API (Use environment variable)
 # -----------------------------------------------------
-genai.configure(api_key="AIzaSyCLGBZfCcNHHUADp3TK21X8fsAhSadPZiw")   # <<< PUT YOUR KEY HERE ONLY
+GOOGLE_API_KEY = os.getenv("GOOGLE_API_KEY")
 
-# Force fallback logic
-GEMINI_AVAILABLE = True
+if GOOGLE_API_KEY:
+    genai.configure(api_key=GOOGLE_API_KEY)
+    GEMINI_AVAILABLE = True
+else:
+    st.warning("⚠️ GOOGLE_API_KEY environment variable not found. Using fallback logic.")
+    GEMINI_AVAILABLE = False
 
 
 # -----------------------------------------------------
