@@ -1,0 +1,3 @@
+- [x] Modify app.py to force GEMINI_AVAILABLE = False and remove API availability check
+- [x] Improve fallback logic to handle combined conditions (e.g., state and overdue filters)
+- [x] Run the Streamlit app to verify fallback logic is used and query output is generated
